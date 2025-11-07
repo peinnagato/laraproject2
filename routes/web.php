@@ -9,25 +9,47 @@ Route::get('/', function () {
 Route::get('/products', function () {
     return view('products');
 });
+Route::get('/about', function () {
+   return view('about');
+});
+Route::get('/contact', function () {
+   return view('contact');
+});
 
- Route::get('/index',[MainController::class,'index']);
+// Routing through Controller
+ Route::get('/index',[TestController::class,'index']);
+ Route::get('/products/{id}',[MainController::class,'product']);
+
+//  Routing through controller Group
+//  Route::controller(MainController::class)->group(function(){
+//    Route::get('/index','index');
+//    Route::get('/products/{id}','product');
+//  });
+
 
  Route::get('/raj-tamang',function(){
     return view('contact');
  });
- Route::get('/admin/index', function(){
-    return view('admin/index');
- });
+ 
  Route::prefix('admin')->group(function(){
 
     Route::get('/index', function(){
         return view('admin.index');
      });
-     Route::get('/flag', function(){
-        return view('admin.flag');
+     Route::get('/table', function(){
+        return view('admin.table');
      });
+     Route::get('/addproduct', function(){
+      return view('admin.addproduct');
+      Route::post('/addproduct',[MainController::class,'addProductController']);
+
+   });
  });
  Route::fallback(function(){
-    return "<h1>Page not Found </h1>";
+    return view('/admin/404');
 
  });
+
+ Route::get('/test',function(){
+   return view('test');
+});
